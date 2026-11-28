@@ -1,0 +1,87 @@
+[
+ {
+  "type": "underline",
+  "cue": "distance",
+  "color": "red",
+  "words": [
+   2
+  ]
+ },
+ {
+  "type": "underline",
+  "cue": "a 1 2",
+  "color": "red",
+  "words": [
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "type": "underline",
+  "cue": "4 6",
+  "color": "red",
+  "words": [
+   10,
+   11
+  ]
+ },
+ {
+  "type": "write",
+  "cue": "is given as",
+  "color": "blue",
+  "text": "d = sqrt((x_2 - x_1)^2 + (y_2 - y_1)^2)",
+  "line": 0,
+  "until": "square okay."
+ },
+ {
+  "type": "write",
+  "cue": "write as 4",
+  "color": "blue",
+  "text": "= sqrt((4 - 1)^2 + (6 - 2)^2)",
+  "line": 1,
+  "until": "whole square."
+ },
+ {
+  "type": "write",
+  "cue": "comes out to",
+  "color": "blue",
+  "text": "= sqrt(3^2 + 4^2)",
+  "line": 2,
+  "until": "4 square"
+ },
+ {
+  "type": "write",
+  "cue": "which will be",
+  "color": "blue",
+  "text": "= sqrt(9 + 16)",
+  "line": 3,
+  "until": "16 which"
+ },
+ {
+  "type": "write",
+  "cue": "comes out to",
+  "color": "blue",
+  "text": "= sqrt(25)",
+  "line": 4,
+  "until": "root 25."
+ },
+ {
+  "type": "write",
+  "cue": "is equal to",
+  "color": "blue",
+  "text": "d = 5 units",
+  "line": 5,
+  "until": "units okay."
+ },
+ {
+  "type": "box",
+  "cue": "option number c",
+  "color": "green",
+  "words": [
+   18,
+   19,
+   20
+  ]
+ }
+]

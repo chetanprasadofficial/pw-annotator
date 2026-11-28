@@ -228,7 +228,7 @@ def plan(words, ocr):
                 text = f"= {e}"
             writes.append({"type": "write", "line": len(writes), "color": "blue", "text": text,
                            "cue": cue_txt,
-                           "until": " ".join(sw[max(en - 1, st):en + 1])})
+                           "until": " ".join(sw[max(en - 3, st):en + 1])})
         if lhs_txt:
             last_lhs = lhs_txt
     out = visuals + writes

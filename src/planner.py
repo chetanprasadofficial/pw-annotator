@@ -59,13 +59,20 @@ def build_script(plan, words, ocr_ids):
             else:
                 out["t_end"] = words[u[1]]["end"]
         script.append(out)
-    # checks
+        # checks
     for a, b in zip(script, script[1:]):
         if b["t"] < a["t"]:
             problems.append(f"order: {b['cue']!r} starts before {a['cue']!r}")
     for s in script:
         if "t_end" in s and s["t_end"] <= s["t"]:
             problems.append(f"{s['cue']!r}: t_end <= t")
+    for s_ in script:
+        if s_["type"] == "write" and "t_end" in s_ and s_["t_end"] > s_["t"]:
+            n_ = len(s_["text"].replace(" ", ""))
+            dur_ = s_["t_end"] - s_["t"]
+            if n_ / dur_ > 5.5:
+                problems.append(f"{s_['cue']!r}: {n_} characters in {dur_:.1f}s is too fast; "
+                                f"the 'until' phrase probably matched too early, make it longer")
     return script, problems
 
 
