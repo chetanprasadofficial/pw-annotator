@@ -5,3 +5,7 @@ outputs/
 .venv/
 .DS_Store
 inputs/audio_upload.*
+.env
+outputs/*.mp4
+.DS_Store
+inputs/audio_upload.*

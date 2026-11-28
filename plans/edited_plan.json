@@ -32,7 +32,7 @@
   "color": "blue",
   "text": "d = sqrt((x_2 - x_1)^2 + (y_2 - y_1)^2)",
   "line": 0,
-  "until": "square okay."
+  "until": "y1 whole square okay."
  },
  {
   "type": "write",
@@ -40,7 +40,7 @@
   "color": "blue",
   "text": "= sqrt((4 - 1)^2 + (6 - 2)^2)",
   "line": 1,
-  "until": "whole square."
+  "until": "6 minus 2 whole square."
  },
  {
   "type": "write",
@@ -48,7 +48,7 @@
   "color": "blue",
   "text": "= sqrt(3^2 + 4^2)",
   "line": 2,
-  "until": "4 square"
+  "until": "square plus 4 square"
  },
  {
   "type": "write",
@@ -56,7 +56,7 @@
   "color": "blue",
   "text": "= sqrt(9 + 16)",
   "line": 3,
-  "until": "16 which"
+  "until": "9 plus 16 which"
  },
  {
   "type": "write",
@@ -64,7 +64,7 @@
   "color": "blue",
   "text": "= sqrt(25)",
   "line": 4,
-  "until": "root 25."
+  "until": "be under root 25."
  },
  {
   "type": "write",
@@ -72,7 +72,7 @@
   "color": "blue",
   "text": "d = 5 units",
   "line": 5,
-  "until": "units okay."
+  "until": "to 5 units okay."
  },
  {
   "type": "box",
