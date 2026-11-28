@@ -2,43 +2,52 @@
  {
   "type": "underline",
   "words": [
-   0,
-   1,
-   2,
-   3,
-   4,
-   5,
+   2
+  ],
+  "cue": "find the distance",
+  "color": "red"
+ },
+ {
+  "type": "underline",
+  "words": [
    6,
    7,
-   8,
+   8
+  ],
+  "cue": "points A 1,",
+  "color": "red"
+ },
+ {
+  "type": "underline",
+  "words": [
    9,
    10,
    11
   ],
-  "cue": "find the distance",
+  "cue": "and 4, 6",
   "color": "red"
  },
  {
   "type": "write",
   "line": 0,
   "text": "d = sqrt((x_2 - x_1)^2 + (y_2 - y_1)^2)",
-  "cue": "given as under root",
-  "until": "y1 minus y1 whole square okay",
+  "cue": "given as under",
+  "until": "y1 whole square",
   "color": "blue"
  },
  {
   "type": "write",
   "line": 1,
   "text": "= sqrt((4 - 1)^2 + (6 - 2)^2)",
-  "cue": "x2 as 4",
-  "until": "6 minus 2 whole square",
+  "cue": "4 minus 1",
+  "until": "6 minus 2",
   "color": "blue"
  },
  {
   "type": "write",
   "line": 2,
   "text": "= sqrt(3^2 + 4^2)",
-  "cue": "under root of 3 square",
+  "cue": "under root of",
   "until": "plus 4 square",
   "color": "blue"
  },
@@ -46,16 +55,16 @@
   "type": "write",
   "line": 3,
   "text": "= sqrt(9 + 16)",
-  "cue": "under root of 9",
+  "cue": "under root of",
   "until": "plus 16",
   "color": "blue"
  },
  {
   "type": "write",
   "line": 4,
-  "text": "= sqrt(25) = 5",
-  "cue": "under root 25",
-  "until": "is equal to 5 units okay",
+  "text": "= 5 units",
+  "cue": "comes out to",
+  "until": "is equal to",
   "color": "blue"
  },
  {
