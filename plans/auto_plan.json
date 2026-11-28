@@ -14,7 +14,7 @@
    7,
    8
   ],
-  "cue": "points A 1,",
+  "cue": "points A 1, 2",
   "color": "red"
  },
  {
@@ -31,23 +31,23 @@
   "type": "write",
   "line": 0,
   "text": "d = sqrt((x_2 - x_1)^2 + (y_2 - y_1)^2)",
-  "cue": "given as under",
-  "until": "y1 whole square",
+  "cue": "given as under root",
+  "until": "y2 minus y1 whole square",
   "color": "blue"
  },
  {
   "type": "write",
   "line": 1,
   "text": "= sqrt((4 - 1)^2 + (6 - 2)^2)",
-  "cue": "4 minus 1",
-  "until": "6 minus 2",
+  "cue": "calculation we will get",
+  "until": "6 minus 2 whole square",
   "color": "blue"
  },
  {
   "type": "write",
   "line": 2,
   "text": "= sqrt(3^2 + 4^2)",
-  "cue": "under root of",
+  "cue": "out to be under",
   "until": "plus 4 square",
   "color": "blue"
  },
@@ -55,16 +55,24 @@
   "type": "write",
   "line": 3,
   "text": "= sqrt(9 + 16)",
-  "cue": "under root of",
-  "until": "plus 16",
+  "cue": "equal to under root",
+  "until": "9 plus 16",
   "color": "blue"
  },
  {
   "type": "write",
   "line": 4,
-  "text": "= 5 units",
-  "cue": "comes out to",
-  "until": "is equal to",
+  "text": "= sqrt(25)",
+  "cue": "out to be under",
+  "until": "root 25",
+  "color": "blue"
+ },
+ {
+  "type": "write",
+  "line": 5,
+  "text": "d = 5 units",
+  "cue": "answer will be D",
+  "until": "is equal to 5 units",
   "color": "blue"
  },
  {

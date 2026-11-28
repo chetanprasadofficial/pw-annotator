@@ -46,6 +46,7 @@ Rules:
 - Underline ONLY short key phrases from the question: the quantity asked (1-2 words) and each given
   value or point (1-4 consecutive words). NEVER underline a whole sentence or more than 5 words.
   Use separate underline items for separate phrases, in the order the teacher reads them.
+- Write one line for every result the teacher states (for example each root or sum). Never write a result before the teacher says it.
 - The last write line must state the final answer with its units, for example "d = 5 units".
 - Box the final option the teacher picks (all the ids of that option line).
 - Do not draw things the teacher never mentions."""
