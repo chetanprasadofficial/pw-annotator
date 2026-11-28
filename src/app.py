@@ -147,8 +147,106 @@ def backup_samples():
                 break
 
 
+# ---------- look and feel: "ink on a dark notebook" ----------
+HERO = """
+<div id="hero">
+  <div class="eyebrow"><span class="dot"></span>AUTO ANNOTATION STUDIO / 01</div>
+  <h1>Voice in.<br><span class="hl">Ink out.</span></h1>
+  <p class="lede">Upload a question and the teacher's audio. The pen underlines, writes and boxes
+  in time with the voice, like a teacher working live.</p>
+  <svg class="squiggle" viewBox="0 0 320 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M4 15 C 30 2, 52 26, 82 13 S 134 2, 164 15 S 224 26, 254 11 S 302 7, 316 15"/>
+  </svg>
+  <div class="steps"><span>01 UPLOAD</span><span>02 PLAN</span><span>03 EDIT</span><span>04 RENDER</span></div>
+</div>
+"""
+
+FOOT = ('<div class="foot">Built for the Physics Wallah AI Intern assignment &nbsp;/&nbsp; '
+        'faster-whisper &middot; EasyOCR &middot; Gemini &middot; OpenCV &middot; ffmpeg</div>')
+
+CSS = """
+body, gradio-app {
+  background:
+    radial-gradient(900px 500px at 8% -10%, rgba(94,234,212,.16), transparent 60%),
+    radial-gradient(800px 520px at 100% 0%, rgba(109,139,255,.20), transparent 60%),
+    radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+    #070914 !important;
+  background-size: auto, auto, 24px 24px, auto !important;
+  background-attachment: fixed !important;
+}
+.gradio-container { background: transparent !important; max-width: 1240px !important; margin: 0 auto !important; }
+#hero { padding: 38px 6px 10px; }
+#hero .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .22em; color: #8a93b8; }
+#hero .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#ffe14d;
+             margin-right:10px; box-shadow:0 0 12px #ffe14d; }
+#hero h1 { font-size: clamp(44px, 7vw, 84px); line-height: 1.02; letter-spacing: -.03em;
+           font-weight: 700; margin: 18px 0 14px; color: #f4f6ff; }
+#hero .hl { color:#0a0d1c; padding: 0 .12em; border-radius: 6px;
+            background: linear-gradient(100deg, #ffe14d, #ffd21f) no-repeat left center / 0% 88%;
+            animation: swipe 1.1s .35s cubic-bezier(.65,0,.2,1) forwards; }
+#hero .lede { max-width: 620px; color:#aab2d6; font-size: 17px; line-height: 1.6; margin: 0 0 6px; }
+#hero .squiggle { width: 220px; height: 22px; margin: 4px 0 18px; overflow: visible; }
+#hero .squiggle path { stroke: #5eead4; stroke-width: 3; stroke-linecap: round; fill: none;
+                       stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 1.8s .9s ease forwards; }
+#hero .steps { display:flex; gap:10px; flex-wrap:wrap; }
+#hero .steps span { font-family: var(--font-mono); font-size: 11px; letter-spacing:.16em; color:#9fa8d0;
+                    border:1px solid rgba(255,255,255,.14); padding:6px 12px; border-radius:999px;
+                    background: rgba(255,255,255,.03); }
+@keyframes swipe { to { background-size: 100% 88%; } }
+@keyframes draw  { to { stroke-dashoffset: 0; } }
+
+.glass { background: rgba(255,255,255,.04) !important; border: 1px solid rgba(255,255,255,.10) !important;
+         border-radius: 22px !important; padding: 18px !important; backdrop-filter: blur(14px);
+         box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.mono-label p { font-family: var(--font-mono); font-size: 12px !important; letter-spacing: .2em;
+                text-transform: uppercase; color:#8a93b8 !important; margin: 18px 0 6px; }
+.note p { color:#9aa3c8 !important; font-size: 14px; }
+
+#go-btn { background: linear-gradient(135deg,#5eead4,#6d8bff) !important; color:#06101a !important;
+          font-weight: 700 !important; border: 0 !important; border-radius: 14px !important;
+          box-shadow: 0 10px 30px rgba(109,139,255,.35); transition: transform .15s, box-shadow .15s; }
+#go-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 38px rgba(94,234,212,.35); }
+#redo-btn { background: transparent !important; color:#dfe5ff !important; border-radius: 14px !important;
+            border: 1px solid rgba(255,225,77,.6) !important; font-weight: 600 !important; }
+#redo-btn:hover { background: rgba(255,225,77,.12) !important; }
+
+#status-box textarea { font-family: var(--font-mono) !important; font-size: 13px !important; color:#5eead4 !important; }
+.foot { text-align:center; font-family: var(--font-mono); font-size: 11px; letter-spacing:.12em;
+        color:#6f78a0; padding: 28px 0 10px; }
+footer { opacity: .5; }
+"""
+
+
+def make_theme():
+    import gradio as gr
+    try:
+        t = gr.themes.Base(
+            primary_hue="indigo", secondary_hue="teal", neutral_hue="slate",
+            font=[gr.themes.GoogleFont("Space Grotesk"), "ui-sans-serif", "system-ui", "sans-serif"],
+            font_mono=[gr.themes.GoogleFont("JetBrains Mono"), "ui-monospace", "monospace"],
+        )
+        both = dict(
+            body_background_fill="#070914", body_text_color="#e8ecff", body_text_color_subdued="#8a93b8",
+            background_fill_primary="#0d1020", background_fill_secondary="#0b0e1c",
+            block_background_fill="rgba(255,255,255,0.03)", block_border_color="rgba(255,255,255,0.10)",
+            block_label_background_fill="transparent", block_label_text_color="#8a93b8",
+            block_title_text_color="#c9d1ff", border_color_primary="rgba(255,255,255,0.12)",
+            input_background_fill="rgba(255,255,255,0.05)", input_border_color="rgba(255,255,255,0.12)",
+            button_primary_background_fill="linear-gradient(135deg,#5eead4,#6d8bff)",
+            button_primary_background_fill_hover="linear-gradient(135deg,#7ff3df,#8aa2ff)",
+            button_primary_text_color="#06101a",
+        )
+        kw = {}
+        for k, v in both.items():                       # same look in light and dark mode
+            kw[k] = v
+            kw[k + "_dark"] = v
+        return t.set(**kw)
+    except Exception:
+        return gr.themes.Soft()
+
+
 # ---------- the app ----------
-def build_ui():
+def build_ui(legacy=False):
     import gradio as gr
 
     def generate(image, audio, lang, preview, progress=gr.Progress()):
@@ -202,23 +300,30 @@ def build_ui():
             return f"Something went wrong: {str(e)[:200]}", None
 
     backup_samples()
-    with gr.Blocks(title="Auto Annotation Studio") as demo:
-        gr.Markdown("# Auto Annotation Studio\nUpload a question image and the teacher's audio. "
-                    "You get a video where pen strokes and handwritten steps appear in time with the voice.")
+    kwargs = {"title": "Auto Annotation Studio"}
+    if legacy:                                           # older Gradio takes theme/css here
+        kwargs.update(theme=make_theme(), css=CSS)
+    with gr.Blocks(**kwargs) as demo:
+        gr.HTML(HERO)
         with gr.Row():
-            with gr.Column(scale=1):
+            with gr.Column(scale=1, elem_classes=["glass"]):
+                gr.Markdown("01 / Inputs", elem_classes=["mono-label"])
                 image = gr.Image(type="filepath", label="Question image", sources=["upload"])
                 audio = gr.Audio(type="filepath", label="Teacher's audio", sources=["upload"])
                 lang = gr.Dropdown(["auto", "en", "hi"], value="auto", label="Audio language")
                 preview = gr.Checkbox(value=False, label="Quick preview (half size, faster)")
-                go = gr.Button("Generate video", variant="primary", size="lg")
-            with gr.Column(scale=1):
-                status = gr.Textbox(label="Status", interactive=False)
+                go = gr.Button("Generate video", variant="primary", size="lg", elem_id="go-btn")
+            with gr.Column(scale=1, elem_classes=["glass"]):
+                gr.Markdown("02 / Result", elem_classes=["mono-label"])
+                status = gr.Textbox(label="Status", interactive=False, elem_id="status-box")
                 video = gr.Video(label="Result")
-        gr.Markdown("### Annotation plan (editable)\nEach row is one thing the pen does. `cue` is what the teacher says "
-                    "when it starts. `words` are OCR ids for underline / box / circle / highlight.")
-        table = gr.Dataframe(headers=COLS, interactive=True, wrap=True, label="Plan")
-        redo = gr.Button("Re-render with my edits")
+        gr.Markdown("03 / Annotation plan, editable", elem_classes=["mono-label"])
+        gr.Markdown("Each row is one thing the pen does. `cue` is what the teacher says when it starts; "
+                    "`until` is where the writing should end; `words` are OCR ids for underline / box / "
+                    "circle / highlight. Fix a row, then press Re-render.", elem_classes=["note"])
+        with gr.Column(elem_classes=["glass"]):
+            table = gr.Dataframe(headers=COLS, interactive=True, wrap=True, label="Plan")
+            redo = gr.Button("Re-render with my edits", elem_id="redo-btn")
         with gr.Accordion("How it works", open=False):
             gr.Markdown(
                 "1. **Transcribe** the audio with word timestamps (faster-whisper).\n"
@@ -230,12 +335,16 @@ def build_ui():
         ex = [[f"samples/{n}", a] for n in ("question.png",) for a in map(str, sorted(Path("samples").glob("audio.*")))
               if Path(f"samples/{n}").exists()]
         if ex:
-            gr.Examples(examples=ex, inputs=[image, audio], label="Try the sample")
+            gr.Markdown("04 / Try the sample", elem_classes=["mono-label"])
+            gr.Examples(examples=ex, inputs=[image, audio], label="Sample question and audio")
+        gr.HTML(FOOT)
         go.click(generate, [image, audio, lang, preview], [status, table, video])
         redo.click(rerender, [table, preview], [status, video])
     return demo
 
 
 if __name__ == "__main__":
-    import gradio as gr
-    build_ui().queue().launch(theme=gr.themes.Soft())
+    try:
+        build_ui().queue().launch(theme=make_theme(), css=CSS)
+    except TypeError:                                    # Gradio older than 6
+        build_ui(legacy=True).queue().launch()
