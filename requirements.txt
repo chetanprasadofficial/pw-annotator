@@ -1,0 +1,6 @@
+faster-whisper
+easyocr
+opencv-python
+pillow
+numpy
+gradio
