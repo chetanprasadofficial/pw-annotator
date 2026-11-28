@@ -19,7 +19,7 @@ def _eq_offset(text, size, font_path):
     return sum(f.getlength(ch) + 0.03 * size for ch in prefix)
 
 
-def plan_layout(sched, region, size_max=70, pitch_max=130):
+def plan_layout(sched, region, size_max=100, pitch_max=150):
     """Returns ({step index: {obj, x, y}}, [warnings])."""
     fp = S.find_font()
     idxs = [i for i, s in enumerate(sched) if s["type"] == "write"]

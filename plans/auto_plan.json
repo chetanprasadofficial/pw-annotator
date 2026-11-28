@@ -2,87 +2,54 @@
  {
   "type": "underline",
   "words": [
-   2
-  ],
-  "cue": "find the distance",
-  "color": "red"
- },
- {
-  "type": "underline",
-  "words": [
+   3,
+   4,
+   5,
    6,
-   7,
-   8
+   7
   ],
-  "cue": "points A 1,",
-  "color": "red"
- },
- {
-  "type": "underline",
-  "words": [
-   9,
-   10,
-   11
-  ],
-  "cue": "and 4, 6",
+  "cue": "2x plus 3 equals 11",
   "color": "red"
  },
  {
   "type": "write",
   "line": 0,
-  "text": "d = sqrt((x_2 - x_1)^2 + (y_2 - y_1)^2)",
-  "cue": "is given as",
-  "until": "minus y1 whole square",
+  "text": "2x = 11 - 3",
+  "cue": "11 minus 3",
+  "until": "is 8",
   "color": "blue"
  },
  {
   "type": "write",
   "line": 1,
-  "text": "= sqrt((4 - 1)^2 + (6 - 2)^2)",
-  "cue": "x2 as 4",
-  "until": "minus 2 whole square",
+  "text": "= 8",
+  "cue": "which is 8",
+  "until": "is 8",
   "color": "blue"
  },
  {
   "type": "write",
   "line": 2,
-  "text": "= sqrt(3^2 + 4^2)",
-  "cue": "under root of",
-  "until": "plus 4 square",
+  "text": "x = 8 / 2",
+  "cue": "8 by 2",
+  "until": "is 4",
   "color": "blue"
  },
  {
   "type": "write",
   "line": 3,
-  "text": "= sqrt(9 + 16)",
-  "cue": "equal to under",
-  "until": "plus 16",
-  "color": "blue"
- },
- {
-  "type": "write",
-  "line": 4,
-  "text": "= sqrt(25)",
-  "cue": "comes out to",
-  "until": "under root 25",
-  "color": "blue"
- },
- {
-  "type": "write",
-  "line": 5,
-  "text": "d = 5 units",
-  "cue": "answer will be",
-  "until": "is equal to 5 units okay",
+  "text": "x = 4",
+  "cue": "which is 4",
+  "until": "is 4",
   "color": "blue"
  },
  {
   "type": "box",
   "words": [
-   18,
-   19,
-   20
+   12,
+   13
   ],
-  "cue": "option number C",
+  "cue": "option C is",
   "color": "green"
  }
 ]
