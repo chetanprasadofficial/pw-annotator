@@ -276,28 +276,24 @@ def _lay(nodes, x, base, size, c):
 
 
 def _reveal_times(layer):
-    """For every ink pixel, the moment (0..1) the pen reaches it.
-    Ink is split into connected pieces (a letter, or a joined word). Pieces are written
-    left to right, each getting time in proportion to its amount of ink, with a small
-    pen-lift pause between pieces. Inside a piece, the ink spreads from its top-left
-    along the shape, like a pen following the stroke."""
+    """For every ink pixel, the moment (0..1) the pen reaches it (see render_text)."""
     a = layer[:, :, 3]
     T = np.ones(a.shape, np.float32)
-    n, lab = cv2.connectedComponents((a > 0).astype(np.uint8), connectivity=8)
+    n, lab, stats, _ = cv2.connectedComponentsWithStats((a > 0).astype(np.uint8), connectivity=8)
     comps = []
     for k in range(1, n):
-        ys, xs = np.where(lab == k)
-        comps.append((int(xs.min()), k, int(ys.min()), int(ys.max()) + 1, int(xs.max()) + 1))
+        x0, y0, w, h, area = (int(v) for v in stats[k])
+        comps.append((x0, k, y0, y0 + h, x0 + w, area))
     if not comps:
         return T
     comps.sort()
-    counts = np.array([(lab == c[1]).sum() for c in comps], float)
+    counts = np.array([c[5] for c in comps], float)
     pause = 0.15 * np.median(counts)                 # pen lift between letters
     w_all = counts + pause
     cum = np.concatenate([[0], np.cumsum(w_all)]) / w_all.sum()
     gap = pause / w_all.sum()
     kern = np.ones((3, 3), np.uint8)
-    for i, (x0, k, cy0, cy1, cx1) in enumerate(comps):
+    for i, (x0, k, cy0, cy1, cx1, _area) in enumerate(comps):
         m = (lab[cy0:cy1, x0:cx1] == k).astype(np.uint8)
         yy, xx = np.nonzero(m)
         s = int(np.argmin(xx + 0.6 * yy))            # start: top-left of the piece
@@ -332,7 +328,7 @@ def render_text(markup, size=64, color="blue", seed=0, font_path=None):
     arr = np.array(img)
     ys, xs = np.where(arr[:, :, 3] > 0)
     layer = arr[ys.min():ys.max() + 1, xs.min():xs.max() + 1].copy()
-    return {"layer": layer, "T": _reveal_times(layer)}
+    return {"layer": layer, "T": _reveal_times(layer), "base": int(size * 1.7) - int(ys.min())}
 
 
 def draw_text(frame, text_obj, x, y, p, pen=True, pen_color=(60, 60, 60), edge=0.012):
