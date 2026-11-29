@@ -19,6 +19,10 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
+for _d in ("inputs", "cache", "outputs", "plans", "samples"):
+    os.makedirs(_d, exist_ok=True)
+for _d in ("inputs", "cache", "outputs", "plans", "samples"):
+    os.makedirs(_d, exist_ok=True)
 PY = sys.executable
 COLS = ["type", "text", "cue", "until", "words", "color"]
 TYPES = {"underline", "highlight", "circle", "box", "arrow", "write", "diagram"}
@@ -316,7 +320,7 @@ def build_ui(legacy=False):
                 image = gr.Image(type="filepath", label="Question image", sources=["upload"])
                 audio = gr.Audio(type="filepath", label="Teacher's audio", sources=["upload"])
                 lang = gr.Dropdown(["auto", "en", "hi"], value="auto", label="Audio language")
-                preview = gr.Checkbox(value=False, label="Quick preview (half size, faster)")
+                preview = gr.Checkbox(value=bool(os.environ.get("SPACE_ID")), label="Quick preview (half size, faster)")
                 go = gr.Button("Generate video", variant="primary", size="lg", elem_id="go-btn")
             with gr.Column(scale=1, elem_classes=["glass"]):
                 gr.Markdown("02 / Result", elem_classes=["mono-label"])
