@@ -7,6 +7,9 @@
    "text": "d = sqrt((x_2 - x_1)^2 + (y_2 - y_1)^2)",
    "cue": "distance between 2 points", "until": "y2 minus y1 whole square"},
 
+  {"type": "diagram", "kind": "distance", "points": "auto", "color": "black",
+   "cue": "if there is z", "until": "x2 as 4"},
+
   {"type": "write", "line": 1, "color": "blue",
    "text": "= sqrt((4 - 1)^2 + (6 - 2)^2)",
    "cue": "we will write as 4 minus 1", "until": "6 minus 2 whole square"},

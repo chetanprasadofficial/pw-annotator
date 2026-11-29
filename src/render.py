@@ -11,16 +11,22 @@ import sys
 import cv2
 
 import strokes as S
+from diagram import Diagram, parse_points
 from layout import plan_layout
 from schedule import audio_duration, build_schedule, find_audio
 
 STYLE = {"underline": ("red", 6), "box": ("green", 6), "circle": ("red", 5), "highlight": ("yellow", 0)}
+DIAGRAM_W = 520          # width reserved on the right of the free region when a diagram is planned
 
 
 def draw(frame, it, p, pen):
     k = it["type"]
     if k == "write":
         S.draw_text(frame, it["obj"], it["x"], it["y"], p, pen=pen)
+    elif k == "diagram":
+        tip = it["diagram"].draw(frame, p)
+        if pen and p < 1 and tip is not None:
+            S.draw_pen(frame, tip)
     elif k == "highlight":
         S.draw_highlight(frame, it["box"], p, it["color"])
     else:
@@ -44,7 +50,8 @@ def main():
 
     bg = cv2.imread(a.image)
     H, W = bg.shape[:2]
-    ocr = {w["id"]: w for w in json.load(open("cache/ocr.json"))}
+    ocr_list = json.load(open("cache/ocr.json"))
+    ocr = {w["id"]: w for w in ocr_list}
     region = json.load(open("cache/free_region.json"))
     script = json.load(open(a.script))
 
@@ -52,8 +59,17 @@ def main():
     sched, notes = build_schedule(script, dur)
     for n in notes:
         print("schedule:", n)
+
+    # a diagram takes the right-hand side of the free region; the handwriting keeps the rest
+    diag_rect = None
+    write_region = region
+    if any(s["type"] == "diagram" for s in sched):
+        dw = min(DIAGRAM_W, (region["x1"] - region["x0"]) // 2)
+        diag_rect = (region["x1"] - dw, region["y0"], region["x1"], region["y1"])
+        write_region = dict(region, x1=diag_rect[0] - 30)
+
     print("preparing handwriting (first time can take a minute)...")
-    place, warns = plan_layout(sched, region)
+    place, warns = plan_layout(sched, write_region)
     for w in warns:
         print("layout warning:", w)
 
@@ -68,6 +84,12 @@ def main():
         it = {"type": k, "start": s["start"], "end": s["end"]}
         if k == "write":
             it.update(place[i])
+        elif k == "diagram":
+            pts, labels = parse_points(ocr_list) if s.get("points", "auto") == "auto" else (s["points"], None)
+            if len(pts) < 2:
+                print("skipping diagram: no two (x, y) points found in the question")
+                continue
+            it["diagram"] = Diagram(diag_rect, pts, labels, seed=i + 1)
         elif k in STYLE:
             col, thick = STYLE[k]
             it["color"], it["thick"] = s.get("color", col), thick
@@ -94,8 +116,8 @@ def main():
          "-c:a", "aac", "-b:a", "192k", out],
         stdin=subprocess.PIPE)
 
-    total = int((dur + 0.6) * fps)          # small calm pause at the end
-    ink = bg.copy()                          # finished annotations live here
+    total = int((dur + 0.6) * fps)
+    ink = bg.copy()
     done = [False] * len(items)
     for f in range(total):
         t = f / fps

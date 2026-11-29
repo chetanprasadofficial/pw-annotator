@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
 PY = sys.executable
 COLS = ["type", "text", "cue", "until", "words", "color"]
-TYPES = {"underline", "highlight", "circle", "box", "arrow", "write"}
+TYPES = {"underline", "highlight", "circle", "box", "arrow", "write", "diagram"}
 OUT_FULL, OUT_PREVIEW = "outputs/app_output.mp4", "outputs/app_preview.mp4"
 
 
@@ -76,8 +76,8 @@ def prepare_audio(path):
 def plan_to_table(plan):
     rows = []
     for s in plan:
-        rows.append([s.get("type", ""), s.get("text", ""), s.get("cue", ""), s.get("until", ""),
-                     ",".join(str(i) for i in s.get("words", [])), s.get("color", "")])
+        rows.append([s.get("type", ""), s.get("text", "") or s.get("kind", ""), s.get("cue", ""),
+                     s.get("until", ""), ",".join(str(i) for i in s.get("words", [])), s.get("color", "")])
     return rows
 
 
@@ -101,6 +101,11 @@ def table_to_plan(rows):
                 raise UserError(f"Row {n}: a write step needs text.")
             step.update(text=text, line=line)
             line += 1
+            if until:
+                step["until"] = until
+        elif typ == "diagram":
+            # the diagram reads its points from the question image; 'text' holds its kind
+            step.update(kind=text or "distance", points="auto")
             if until:
                 step["until"] = until
         else:
@@ -320,7 +325,9 @@ def build_ui(legacy=False):
         gr.Markdown("03 / Annotation plan, editable", elem_classes=["mono-label"])
         gr.Markdown("Each row is one thing the pen does. `cue` is what the teacher says when it starts; "
                     "`until` is where the writing should end; `words` are OCR ids for underline / box / "
-                    "circle / highlight. Fix a row, then press Re-render.", elem_classes=["note"])
+                    "circle / highlight. A `diagram` row draws a coordinate diagram from the question's points "
+                    "(put `distance` in the text column). Fix a row, then press Re-render.",
+                    elem_classes=["note"])
         with gr.Column(elem_classes=["glass"]):
             table = gr.Dataframe(headers=COLS, interactive=True, wrap=True, label="Plan")
             redo = gr.Button("Re-render with my edits", elem_id="redo-btn")

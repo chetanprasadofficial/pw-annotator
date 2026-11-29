@@ -25,7 +25,7 @@ def check(plan, words, ocr_ids):
     if sum(s.get("type") == "write" for s in plan) > MAX_WRITES:
         problems.append(f"more than {MAX_WRITES} write lines")
     for s in script:
-        if s["type"] != "write" and not s.get("words"):
+        if s["type"] not in ("write", "diagram") and not s.get("words"):
             problems.append(f"{s['type']} without words")
         if s["type"] == "write" and not s.get("text"):
             problems.append("write without text")

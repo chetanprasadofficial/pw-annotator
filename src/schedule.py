@@ -21,7 +21,6 @@ def audio_duration(path):
 
 
 def build_schedule(script, audio_dur, lead=0.15, per_char=0.1, min_dur=0.4, max_delay=0.5):
-    """script (with 't' and optional 't_end') -> same steps with 'start' and 'end'."""
     out, notes = [], []
     for s in script:
         s = dict(s)
@@ -29,16 +28,19 @@ def build_schedule(script, audio_dur, lead=0.15, per_char=0.1, min_dur=0.4, max_
         if s["type"] == "write":
             n = len(s["text"].replace(" ", ""))
             end = s["t_end"] if "t_end" in s else start + max(n * per_char, 1.0)
-            floor = max(min_dur, 0.07 * n)            # never faster than ~14 chars/second
+            floor = max(min_dur, 0.07 * n)
+        elif s["type"] == "diagram":
+            end = s["t_end"] if "t_end" in s else start + 8.0
+            floor = 4.0
         else:
             end = start + DUR.get(s["type"], 0.8)
             floor = min_dur
-        if out and start < out[-1]["end"]:            # pen still busy
+        if out and start < out[-1]["end"]:
             delay = out[-1]["end"] - start
             if delay <= max_delay:
                 start += delay
                 notes.append(f"delayed {s.get('cue')!r} by {delay:.2f}s")
-            else:                                     # too long a wait: cut the previous one short
+            else:
                 prev = out[-1]
                 prev["end"] = max(prev["start"] + min_dur, start - 0.05)
                 start = max(start, prev["end"])
@@ -57,6 +59,6 @@ if __name__ == "__main__":
     print(f"audio: {dur:.1f}s")
     print(f"{'start':>6} {'end':>6}  {'type':<9} what")
     for s in sched:
-        print(f"{s['start']:6.1f} {s['end']:6.1f}  {s['type']:<9} {s.get('text') or s.get('words')}")
+        print(f"{s['start']:6.1f} {s['end']:6.1f}  {s['type']:<9} {s.get('text') or s.get('words') or s.get('kind')}")
     for n in notes:
         print(" -", n)

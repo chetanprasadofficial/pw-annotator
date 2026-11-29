@@ -11,7 +11,7 @@ import sys
 TRANSCRIPT = "cache/transcript.json"
 OCR = "cache/ocr.json"
 OUT = "cache/script.json"
-TYPES = {"underline", "highlight", "circle", "box", "arrow", "write"}
+TYPES = {"underline", "highlight", "circle", "box", "arrow", "write", "diagram"}
 
 
 def norm(word):
